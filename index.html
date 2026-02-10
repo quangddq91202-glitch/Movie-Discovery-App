@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - Movie Discovery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">MOVIE<span>HUB</span></div>
+        <div class="theme-wrapper">
+            <span>Dark Mode</span>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle" checked>
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </header>
+
+        <div class="app-container">
+            <aside class="sidebar">
+        <div class="filter-group">
+            <h3>Tìm kiếm</h3>
+            <input type="text" id="search-input" placeholder="Nhập tên phim...">
+        </div>
+    
+        <div class="filter-group">
+            <h3>Thể loại</h3>
+            <div id="genre-checkboxes" class="genre-list"></div>
+        </div>
+
+       <div class="filter-group">
+            <h3>Năm phát hành</h3>
+            <div class="elegant-input-group">
+                <span class="input-icon">📅</span>
+                <input type="number" id="year-input" placeholder="Nhập năm" min="1900" max="2026">
+                <div class="input-glow"></div>
+            </div>
+        </div>
+
+    <button onclick="showExercise30()" class="exercise-btn">
+        📂 Xem Bài Tập 30
+    </button>
+</aside>
+
+        <main class="main-content">
+            <h2 class="section-title">Phim Phổ Biến</h2>
+            
+            <div class="movie-grid" id="movie-grid">
+                </div>
+        </main>
+    </div>
+
+    <div id="movie-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div id="modal-body">
+                </div>
+        </div>
+    </div>
+   
+    <script src="js/app.js"></script>
+</body>
+</html>

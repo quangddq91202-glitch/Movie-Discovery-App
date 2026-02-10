@@ -1,0 +1,261 @@
+/* 1. BIẾN TOÀN CỤC */
+:root {
+    --primary: #e50914;
+    --bg-body: #0f1014;
+    --bg-card: #1f2128;
+    --bg-sidebar: #17181d;
+    --text-main: #ffffff;
+    --text-dim: #a0a0a0;
+    --shadow: 0 10px 40px rgba(0,0,0,0.4);
+    --transition: all 0.3s ease;
+}
+
+/* Chế độ sáng */
+[data-theme="light"] {
+    --bg-body: #f8f9fa;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+    --text-main: #1a1a1a;
+    --text-dim: #666;
+    --shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* 2. RESET VÀ CƠ BẢN */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: var(--bg-body); 
+    color: var(--text-main); 
+    transition: var(--transition); 
+    line-height: 1.6;
+}
+
+/* 3. NAVBAR */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px 5%; 
+    background: var(--bg-sidebar); 
+    box-shadow: var(--shadow); 
+}
+
+.logo { 
+    font-size: 24px; 
+    font-weight: 800; 
+    letter-spacing: 1px;
+}
+
+.logo span { color: var(--primary); }
+
+/* 4. LAYOUT CHÍNH */
+.app-container { 
+    display: grid; 
+    grid-template-columns: 280px 1fr; 
+    gap: 30px; 
+    padding: 30px 5%; 
+}
+
+/* 5. SIDEBAR */
+.sidebar { 
+    background: var(--bg-sidebar); 
+    padding: 25px; 
+    border-radius: 20px; 
+    height: fit-content; 
+    box-shadow: var(--shadow); 
+}
+
+.filter-group { margin-bottom: 25px; }
+.filter-group h3 { 
+    font-size: 16px; 
+    margin-bottom: 15px; 
+    font-weight: 600;
+}
+
+/* Ô tìm kiếm tên phim */
+#search-input { 
+    width: 100%; 
+    padding: 12px; 
+    border-radius: 10px; 
+    border: 1px solid rgba(128, 128, 128, 0.2); 
+    background: var(--bg-body); 
+    color: var(--text-main); 
+    outline: none; 
+    transition: var(--transition);
+}
+
+#search-input:focus {
+    border-color: var(--primary);
+}
+
+/* Danh sách thể loại */
+.genre-list { display: flex; flex-direction: column; gap: 10px; }
+.genre-item { 
+    display: flex; 
+    align-items: center; 
+    cursor: pointer; 
+    color: var(--text-dim); 
+    font-size: 14px; 
+    transition: var(--transition);
+}
+.genre-item:hover { color: var(--text-main); }
+.genre-item input { margin-right: 10px; accent-color: var(--primary); }
+
+/* Ô nhập năm phát hành (ELEGANT STYLE) */
+.elegant-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--bg-body);
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 12px;
+    padding: 5px 12px;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.input-icon {
+    font-size: 14px;
+    margin-right: 10px;
+    opacity: 0.6;
+}
+
+#year-input {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-main);
+    font-size: 15px;
+    padding: 10px 0;
+    width: 100%;
+    outline: none;
+}
+
+.elegant-input-group:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.2);
+}
+
+.input-glow {
+    position: absolute;
+    bottom: 0; left: 0; width: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    transition: width 0.4s ease;
+}
+
+.elegant-input-group:focus-within .input-glow { width: 100%; }
+
+/* Xóa nút mũi tên của input number */
+#year-input::-webkit-inner-spin-button,
+#year-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* 6. NÚT BÀI TẬP */
+.exercise-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+.exercise-btn:hover {
+    background: #b20710;
+    transform: translateY(-2px);
+}
+
+/* 7. MOVIE GRID */
+.section-title { margin-bottom: 25px; font-size: 22px; }
+.movie-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    gap: 25px; 
+}
+
+.movie-card { 
+    background: var(--bg-card); 
+    border-radius: 15px; 
+    overflow: hidden; 
+    box-shadow: var(--shadow); 
+    transition: var(--transition); 
+    cursor: pointer;
+}
+.movie-card:hover { transform: translateY(-10px); }
+.movie-card img { width: 100%; height: 300px; object-fit: cover; }
+.movie-info { padding: 15px; }
+.movie-info h4 { font-size: 15px; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); }
+
+/* 8. CÔNG TẮC DARK/LIGHT MODE */
+.switch { position: relative; display: inline-block; width: 45px; height: 22px; margin-left: 10px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary); }
+input:checked + .slider:before { transform: translateX(23px); }
+
+/* 9. MODAL */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 25px;
+    width: 80%;
+    max-width: 900px;
+    position: relative;
+    animation: modalSlideUp 0.4s ease;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-button {
+    position: absolute;
+    right: 25px; top: 15px;
+    font-size: 35px;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: var(--transition);
+}
+.close-button:hover { color: var(--primary); }
+
+.modal-detail { display: flex; gap: 40px; align-items: flex-start; }
+.modal-detail img { 
+    width: 320px; 
+    max-width: 100%; 
+    border-radius: 15px; 
+    box-shadow: var(--shadow);
+}
+
+.modal-info h2 { font-size: 28px; margin-bottom: 20px; color: var(--primary); }
+.modal-info p { margin-bottom: 12px; font-size: 15px; color: var(--text-main); }
+.modal-info strong { color: var(--text-dim); margin-right: 5px; }
+
+/* Responsive cho Mobile */
+@media (max-width: 768px) {
+    .app-container { grid-template-columns: 1fr; }
+    .modal-detail { flex-direction: column; text-align: center; }
+    .modal-detail img { width: 200px; margin: 0 auto; }
+}
